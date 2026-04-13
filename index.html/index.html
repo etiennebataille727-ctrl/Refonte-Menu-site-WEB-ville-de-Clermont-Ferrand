@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proposition d'amélioration du menu - Clermont-Ferrand</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --rouge: #C41C3E;
+            --texte-fort: #111827;
+            --texte-doux: #4B5563;
+            --fond-page: #F3F4F6;
+            --blanc: #FFFFFF;
+            --bordure: #E5E7EB;
+            --ombre: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+
+        body {
+            background-color: var(--fond-page);
+            color: var(--texte-fort);
+            line-height: 1.6;
+            padding: 3rem 1rem;
+        }
+
+        .conteneur {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* HEADER PERSONNEL */
+        .en-tete {
+            background: var(--blanc);
+            padding: 3rem;
+            border-radius: 16px;
+            box-shadow: var(--ombre);
+            margin-bottom: 3rem;
+            border-top: 4px solid var(--rouge);
+        }
+        .en-tete h1 { font-size: 2.2rem; font-weight: 700; margin-bottom: 1rem; letter-spacing: -0.5px; }
+        .en-tete p { font-size: 1.1rem; color: var(--texte-doux); max-width: 800px; margin-bottom: 1.5rem; }
+        .avertissement { background: #F9FAFB; padding: 1rem 1.5rem; border-radius: 8px; border-left: 3px solid #9CA3AF; font-size: 0.95rem; color: var(--texte-doux); }
+
+        h2 { font-size: 1.6rem; font-weight: 700; margin: 4rem 0 1.5rem 0; color: var(--texte-fort); }
+
+        /* LE CONSTAT */
+        .grille-constat {
+            display: grid; grid-template-columns: 1fr; gap: 2rem; margin-bottom: 4rem;
+        }
+        .carte-constat {
+            background: var(--blanc); border-radius: 12px; padding: 2rem;
+            box-shadow: var(--ombre); display: flex; gap: 2rem; align-items: flex-start;
+        }
+        @media(max-width: 800px) { .carte-constat { flex-direction: column; } }
+        
+        .image-box { flex: 1.2; background: var(--fond-page); padding: 1rem; border-radius: 8px; border: 1px solid var(--bordure); }
+        .image-box img { width: 100%; border-radius: 4px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); display: block; }
+        
+        .texte-box { flex: 1; }
+        .texte-box h3 { font-size: 1.2rem; color: var(--rouge); margin-bottom: 0.8rem; }
+        .texte-box p { color: var(--texte-doux); font-size: 0.95rem; margin-bottom: 1rem; }
+        .point-faible { display: flex; gap: 8px; font-size: 0.9rem; font-weight: 500; background: #FEF2F2; color: #991B1B; padding: 10px; border-radius: 6px; }
+
+        /* DEMONSTRATION - LE MENU INTERACTIF */
+        .demo-box {
+            background: var(--blanc); border-radius: 16px; padding: 2rem;
+            box-shadow: var(--ombre); margin-bottom: 4rem;
+        }
+        .demo-box > p { color: var(--texte-doux); margin-bottom: 2rem; }
+
+        .navigateur {
+            border: 1px solid var(--bordure); border-radius: 10px; background: var(--blanc);
+            height: 450px; /* Assez grand pour voir le menu s'ouvrir */
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1);
+        }
+        .barre-nav {
+            height: 40px; background: #F3F4F6; border-radius: 10px 10px 0 0;
+            display: flex; align-items: center; padding: 0 1rem; gap: 6px; border-bottom: 1px solid var(--bordure);
+        }
+        .pastille { width: 12px; height: 12px; border-radius: 50%; }
+        .pastille.rouge { background: #FF5F56; } .pastille.jaune { background: #FFBD2E; } .pastille.verte { background: #27C93F; }
+        
+        /* LE CODE DU NOUVEAU MENU */
+        .site-header {
+            display: flex; align-items: center; padding: 0 2rem; height: 70px;
+            background: var(--blanc); border-bottom: 1px solid var(--bordure); position: relative;
+        }
+        .logo-ville { font-weight: 800; font-size: 1.1rem; color: var(--rouge); margin-right: auto; }
+        
+        .menu-principal { display: flex; gap: 1.5rem; list-style: none; height: 100%; margin: 0; padding: 0; }
+        
+        /* Correction du bug de survol : le lien prend toute la hauteur (100%) */
+        .lien-menu {
+            height: 100%; display: flex; align-items: center; cursor: pointer;
+            font-weight: 500; font-size: 0.95rem; color: var(--texte-fort);
+            border-bottom: 2px solid transparent; transition: 0.2s; position: static;
+        }
+        .lien-menu:hover { color: var(--rouge); border-bottom-color: var(--rouge); }
+        .lien-menu::after { content: '▾'; margin-left: 5px; font-size: 0.8rem; color: #9CA3AF; }
+        
+        /* Le panneau déroulant */
+        .panneau-deroulant {
+            position: absolute; top: 70px; left: 0; width: 100%;
+            background: var(--blanc); box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+            border-top: 1px solid var(--bordure); border-radius: 0 0 8px 8px;
+            display: flex; gap: 3rem; padding: 2rem 3rem;
+            opacity: 0; visibility: hidden; transform: translateY(5px); transition: all 0.2s ease;
+            z-index: 100;
+        }
+        /* L'astuce pour que ça ne clignote pas : le hover déclenche l'affichage */
+        .menu-principal > li:hover .panneau-deroulant {
+            opacity: 1; visibility: visible; transform: translateY(0);
+        }
+        
+        .colonne-menu { flex: 1; }
+        .titre-colonne { font-size: 1rem; font-weight: 700; color: var(--texte-fort); border-bottom: 2px solid var(--fond-page); padding-bottom: 0.5rem; margin-bottom: 1rem; }
+        .liste-liens { list-style: none; }
+        .liste-liens li { margin-bottom: 0.8rem; }
+        .liste-liens a { text-decoration: none; color: var(--texte-doux); font-size: 0.9rem; transition: 0.2s; }
+        .liste-liens a:hover { color: var(--rouge); }
+
+        /* CE QUI A CHANGÉ (LES EXPLICATIONS) */
+        .grille-explications {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;
+        }
+        .carte-explication {
+            background: var(--blanc); padding: 1.5rem; border-radius: 12px;
+            border: 1px solid var(--bordure); border-left: 4px solid var(--texte-fort);
+        }
+        .carte-explication h3 { font-size: 1.1rem; margin-bottom: 0.5rem; color: var(--texte-fort); }
+        .carte-explication p { color: var(--texte-doux); font-size: 0.95rem; margin-bottom: 0; }
+
+    </style>
+</head>
+<body>
+
+    <div class="conteneur">
+        
+        <header class="en-tete">
+            <h1>Une idée pour alléger le menu du site</h1>
+            <p>En discutant avec Alexandre (Community Manager), je me suis rendu compte que le menu principal du site de la Ville méritait d'être un peu dépoussiéré. Il y a énormément d'informations, ce qui rend la navigation un peu lourde pour les habitants.</p>
+            <div class="avertissement">
+                Je sais que toucher au menu est toujours délicat, car chaque direction a besoin d'être visible. L'idée de ce document n'est pas de proposer de supprimer des rubriques, mais simplement de les regrouper différemment pour que les Clermontois trouvent l'information plus vite.
+            </div>
+        </header>
+
+        <h2>1. Ce qui bloque actuellement (Le constat)</h2>
+
+        <div class="grille-constat">
+            
+            <div class="carte-constat">
+                <div class="image-box">
+                    <img src="démarches et services.png" alt="Ancien menu démarches">
+                </div>
+                <div class="texte-box">
+                    <h3>Démarches & Services</h3>
+                    <p>L'espace contact ("Horaires", "Contactez-nous") prend toute une colonne. C'est dommage de lui donner autant de place ici alors que ces liens sont généralement cherchés tout en haut du site ou tout en bas.</p>
+                    <div class="point-faible">Le portail citoyen "ICI" (qui est pourtant essentiel) est perdu au milieu des autres liens.</div>
+                </div>
+            </div>
+
+            <div class="carte-constat">
+                <div class="image-box">
+                    <img src="Citoyenneté.png" alt="Ancien menu citoyenneté">
+                </div>
+                <div class="texte-box">
+                    <h3>L'onglet "Citoyenneté"</h3>
+                    <p>C'est le point le plus compliqué pour un visiteur. Le mot "Citoyenneté" est très vaste. Un parent qui cherche à inscrire son enfant à l'école ou à la cantine ne pensera pas forcément à cliquer ici.</p>
+                    <div class="point-faible">On y mélange la petite enfance, les aides sociales et le budget de la mairie. Ça fait beaucoup d'un coup.</div>
+                </div>
+            </div>
+
+            <div class="carte-constat">
+                <div class="image-box">
+                    <img src="Bouger, Découvrir.png" alt="Ancien menu bouger">
+                </div>
+                <div class="texte-box">
+                    <h3>Bouger, Découvrir</h3>
+                    <p>On remarque un gros déséquilibre visuel. Le centre "Mille Formes" prend une colonne entière à lui tout seul, au même niveau que toute la Culture ou tout le Sport réunis.</p>
+                    <div class="point-faible">Ça casse la structure du menu et l'étire en largeur sans vraie logique.</div>
+                </div>
+            </div>
+
+            <div class="carte-constat">
+                <div class="image-box">
+                    <img src="Cadre de vie.png" alt="Ancien menu cadre de vie">
+                </div>
+                <div class="texte-box">
+                    <h3>Cadre de Vie</h3>
+                    <p>Le menu affiche des liens beaucoup trop précis. Lister chaque quartier (Saint-Jean, Les Vergnes...) directement dans le menu principal charge l'écran inutilement.</p>
+                    <div class="point-faible">Un seul lien "Grands projets urbains" suffirait largement.</div>
+                </div>
+            </div>
+
+        </div>
+
+        <h2>2. Ce que ça donnerait en vrai (Prototype)</h2>
+        
+        <div class="demo-box">
+            <p>J'ai codé ce petit menu interactif pour montrer qu'on peut ranger les mêmes informations de manière beaucoup plus claire. Passez simplement la souris sur les titres pour voir comment ça s'ouvre !</p>
+
+            <div class="navigateur">
+                <div class="barre-nav">
+                    <div class="pastille rouge"></div><div class="pastille jaune"></div><div class="pastille verte"></div>
+                </div>
+                
+                <header class="site-header">
+                    <div class="logo-ville">VILLE DE CLERMONT-FERRAND</div>
+                    
+                    <ul class="menu-principal">
+                        
+                        <li class="lien-menu">Mes Démarches
+                            <div class="panneau-deroulant">
+                                <div class="colonne-menu">
+                                    <div class="titre-colonne">Démarches en ligne</div>
+                                    <ul class="liste-liens">
+                                        <li><a href="#">ICI - Portail Citoyen</a></li>
+                                        <li><a href="#">Payer mes factures</a></li>
+                                        <li><a href="#">Proxim'cité (Signalements)</a></li>
+                                    </ul>
+                                </div>
+                                <div class="colonne-menu">
+                                    <div class="titre-colonne">État civil & Papiers</div>
+                                    <ul class="liste-liens">
+                                        <li><a href="#">Pôle Identité (CNI, Passeport)</a></li>
+                                        <li><a href="#">Actes d'état-civil</a></li>
+                                        <li><a href="#">Recensement</a></li>
+                                    </ul>
+                                </div>
+                                <div class="colonne-menu">
+                                    <div class="titre-colonne">Solidarité & Santé</div>
+                                    <ul class="liste-liens">
+                                        <li><a href="#">CCAS & Aides</a></li>
+                                        <li><a href="#">Seniors & Maintien à domicile</a></li>
+                                        <li><a href="#">Handicap</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </li>
+
+                        <li class="lien-menu">Enfance & Jeunesse
+                            <div class="panneau-deroulant">
+                                <div class="colonne-menu">
+                                    <div class="titre-colonne">Les tout-petits</div>
+                                    <ul class="liste-liens">
+                                        <li><a href="#">Petite enfance & Crèches</a></li>
+                                        <li><a href="#">Mille formes</a></li>
+                                    </ul>
+                                </div>
+                                <div class="colonne-menu">
+                                    <div class="titre-colonne">Scolarité</div>
+                                    <ul class="liste-liens">
+                                        <li><a href="#">Écoles & Inscriptions</a></li>
+                                        <li><a href="#">Menus des cantines</a></li>
+                                        <li><a href="#">Respire à la récré</a></li>
+                                    </ul>
+                                </div>
+                                <div class="colonne-menu">
+                                    <div class="titre-colonne">Temps libre & Étudiants</div>
+                                    <ul class="liste-liens">
+                                        <li><a href="#">Vacances & Loisirs</a></li>
+                                        <li><a href="#">Universités & Vie étudiante</a></li>
+                                        <li><a href="#">Carte C.Jeune</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </li>
+
+                        <li class="lien-menu">Culture & Sports
+                            <div class="panneau-deroulant">
+                                <div class="colonne-menu">
+                                    <div class="titre-colonne">Culture</div>
+                                    <ul class="liste-liens">
+                                        <li><a href="#">Lieux culturels & Musées</a></li>
+                                        <li><a href="#">Billetterie</a></li>
+                                        <li><a href="#">Pratiques artistiques</a></li>
+                                    </ul>
+                                </div>
+                                <div class="colonne-menu">
+                                    <div class="titre-colonne">Sports</div>
+                                    <ul class="liste-liens">
+                                        <li><a href="#">Piscines & Infrastructures</a></li>
+                                        <li><a href="#">Annuaire des associations</a></li>
+                                        <li><a href="#">École des sports</a></li>
+                                    </ul>
+                                </div>
+                                <div class="colonne-menu">
+                                    <div class="titre-colonne">Sortir à Clermont</div>
+                                    <ul class="liste-liens">
+                                        <li><a href="#">Agenda des événements</a></li>
+                                        <li><a href="#">Parcs et jardins</a></li>
+                                        <li><a href="#">Tourisme & Découverte</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </li>
+
+                        <li class="lien-menu">Cadre de vie
+                            <div class="panneau-deroulant">
+                                <div class="colonne-menu">
+                                    <div class="titre-colonne">Mobilité & Sécurité</div>
+                                    <ul class="liste-liens">
+                                        <li><a href="#">Transports en commun & Vélo</a></li>
+                                        <li><a href="#">Stationnement</a></li>
+                                        <li><a href="#">Police Municipale</a></li>
+                                    </ul>
+                                </div>
+                                <div class="colonne-menu">
+                                    <div class="titre-colonne">Environnement</div>
+                                    <ul class="liste-liens">
+                                        <li><a href="#">Trier ses déchets</a></li>
+                                        <li><a href="#">Nature en ville</a></li>
+                                        <li><a href="#">Transition écologique</a></li>
+                                    </ul>
+                                </div>
+                                <div class="colonne-menu">
+                                    <div class="titre-colonne">Aménagement</div>
+                                    <ul class="liste-liens">
+                                        <li><a href="#">Urbanisme (PLU)</a></li>
+                                        <li><a href="#">C le chantier</a></li>
+                                        <li><a href="#">Les grands projets urbains</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </li>
+
+                        <li class="lien-menu">La Mairie
+                            <div class="panneau-deroulant">
+                                <div class="colonne-menu">
+                                    <div class="titre-colonne">Institution</div>
+                                    <ul class="liste-liens">
+                                        <li><a href="#">Le Conseil Municipal</a></li>
+                                        <li><a href="#">Le budget</a></li>
+                                        <li><a href="#">Le magazine municipal</a></li>
+                                    </ul>
+                                </div>
+                                <div class="colonne-menu">
+                                    <div class="titre-colonne">Implication citoyenne</div>
+                                    <ul class="liste-liens">
+                                        <li><a href="#">Participation citoyenne</a></li>
+                                        <li><a href="#">Clermontparticipatif.fr</a></li>
+                                        <li><a href="#">Conseil municipal des enfants</a></li>
+                                    </ul>
+                                </div>
+                                <div class="colonne-menu">
+                                    <div class="titre-colonne">Recrutement & Marchés</div>
+                                    <ul class="liste-liens">
+                                        <li><a href="#">Les offres d'emploi</a></li>
+                                        <li><a href="#">Marchés publics</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </header>
+            </div>
+        </div>
+
+        <h2>3. Les changements (et pourquoi je les propose)</h2>
+        
+        <div class="grille-explications">
+            <div class="carte-explication">
+                <h3>Un vrai onglet "Enfance"</h3>
+                <p>J'ai extrait tout ce qui concerne les enfants de l'onglet "Citoyenneté". C'est souvent la toute première raison qui pousse un habitant à visiter le site. Avoir un onglet "Enfance & Jeunesse" visible tout de suite permet de guider les familles en une seconde.</p>
+            </div>
+            <div class="carte-explication">
+                <h3>Des titres plus directs</h3>
+                <p>J'ai remplacé "Démarches & Services" par "Mes Démarches". L'idée est d'utiliser des mots qui parlent directement à l'habitant pour qu'il comprenne instantanément où cliquer quand il a besoin de faire ses papiers ou de payer la cantine.</p>
+            </div>
+            <div class="carte-explication">
+                <h3>L'administratif rangé à part</h3>
+                <p>Toute la vie institutionnelle (le budget, les élections, les offres d'emploi de la ville) a été regroupée dans un seul onglet "La Mairie". Ça permet de ne plus mélanger les informations administratives avec les services du quotidien.</p>
+            </div>
+            <div class="carte-explication">
+                <h3>Une structure rééquilibrée</h3>
+                <p>J'ai fait en sorte que chaque onglet déroulant s'ouvre toujours sur 3 colonnes bien alignées. J'ai par exemple rangé "Mille formes" dans l'enfance, et regroupé les petits quartiers sous la bannière "Les grands projets urbains" pour aérer visuellement le tout.</p>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
